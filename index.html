@@ -4,31 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>پرده استور | اتصال به مشاور</title>
-<link rel="preload" as="image" href="yalda.jpg">
+<title>خانه گارنت × پرده استور | اتصال به مشاور</title>
+<link rel="preload" as="image" href="yalda-photo.jpg">
 <style>
-  :root { --navy: #14204a; --gold: #e2b65b; --text: #ffffff; }
+  @font-face { font-family: V; src: url(Vazirmatn-Black.woff2) format("woff2"); font-weight: 900; font-display: swap; }
+  @font-face { font-family: V; src: url(Vazirmatn-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+  :root { --navy: #1c2541; --gold: #d8b980; }
   * { box-sizing: border-box; }
   body {
     margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-    background: var(--navy); color: var(--text);
-    font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif; text-align: center; padding: 20px;
+    background: var(--navy); color: #fff;
+    font-family: V, Tahoma, "Segoe UI", sans-serif; text-align: center; padding: 18px 18px 24px;
   }
-  .card { max-width: 420px; width: 100%; }
-  .banner { width: 100%; aspect-ratio: 1 / 1; border-radius: 18px; display: block;
-            box-shadow: 0 10px 30px rgba(0,0,0,.35); background: #1c2a5c; }
-  p { font-size: 16px; line-height: 1.9; margin: 18px 0 4px; }
-  .bar { height: 4px; background: rgba(255,255,255,.15); border-radius: 4px; overflow: hidden; margin: 10px 30px 0; }
-  .bar i { display: block; height: 100%; width: 0; background: var(--gold); animation: fill 2.5s linear forwards; }
+  .card { max-width: 430px; width: 100%; }
+  .logos { display: flex; direction: ltr; align-items: center; justify-content: center; gap: 14px; margin-bottom: 14px; }
+  .logos .g { height: 46px; }
+  .logos .x { color: var(--gold); font-weight: 700; font-size: 20px; }
+  .logos .p { height: 48px; }
+  .photo { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 5;
+           box-shadow: 0 10px 30px rgba(0,0,0,.35); background: #2a3354; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo .fade { position: absolute; inset: auto 0 0 0; height: 58%;
+                 background: linear-gradient(to bottom, rgba(28,37,65,0), rgba(28,37,65,.8) 45%, var(--navy)); }
+  .photo .txt { position: absolute; left: 0; right: 0; bottom: 16px; padding: 0 12px; }
+  .pill { display: inline-block; border: 1.5px solid var(--gold); color: var(--gold); font-weight: 700;
+          font-size: 14px; padding: 3px 16px; border-radius: 30px; margin-bottom: 8px; }
+  h1 { margin: 0; font-weight: 900; font-size: 30px; line-height: 1.35; text-shadow: 0 3px 12px rgba(0,0,0,.45); }
+  h2 { margin: 4px 0 0; font-weight: 700; font-size: 17px; color: var(--gold); }
+  p { font-size: 15px; line-height: 1.9; margin: 16px 0 4px; opacity: .9; }
+  .bar { height: 4px; background: rgba(255,255,255,.15); border-radius: 4px; overflow: hidden; margin: 8px 30px 0; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--gold); animation: fill 3s linear forwards; }
   @keyframes fill { to { width: 100%; } }
   a.btn { display: block; background: #25d366; color: #fff; text-decoration: none; font-weight: 700;
-          font-size: 18px; padding: 15px 18px; border-radius: 14px; margin-top: 18px; }
-  .small { font-size: 13px; opacity: .7; margin-top: 12px; }
+          font-size: 18px; padding: 14px 18px; border-radius: 14px; margin-top: 16px; }
+  .small { font-size: 12px; opacity: .65; margin-top: 10px; }
 </style>
 </head>
 <body>
 <div class="card">
-  <img class="banner" src="yalda.jpg" alt="یلدا، شب تولد ماست">
+  <div class="logos">
+    <img class="g" src="logo-garnet.png" alt="خانه گارنت">
+    <span class="x">×</span>
+    <img class="p" src="logo-pardestore.png" alt="پرده استور">
+  </div>
+  <div class="photo">
+    <img src="yalda-photo.jpg" alt="تولد گارنت در شب یلدا">
+    <div class="fade"></div>
+    <div class="txt">
+      <div class="pill">یلدا، شب تولد ماست</div>
+      <h1>تخفیف روی<br>همه‌ی محصولات</h1>
+      <h2>به مناسبت یلدا و تولد گارنت</h2>
+    </div>
+  </div>
   <p>داریم وصلت می‌کنیم به مشاورت توی واتساپ…</p>
   <div class="bar"><i></i></div>
   <a class="btn" id="go" href="https://wa.me/989128751324">ورود به واتساپ</a>
@@ -41,7 +68,7 @@
     { name: "خانم ریاحی", number: "989128751327", weight: 1 }
   ];
   var KEY = "pardestore_wa_agent";
-  var WAIT_MS = 2500; // how long the banner is shown before WhatsApp opens
+  var WAIT_MS = 3000; // how long the page is shown before WhatsApp opens
 
   function pick() {
     // Same customer (same phone) keeps the same consultant.
