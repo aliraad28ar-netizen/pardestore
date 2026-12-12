@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>پرده استور | اتصال به مشاور</title>
+<style>
+  :root { --brand: #c2185b; --bg: #fff7fa; --text: #2b1a22; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: var(--bg); color: var(--text);
+    font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif; text-align: center; padding: 24px;
+  }
+  .card { max-width: 360px; width: 100%; }
+  .brand { font-size: 28px; font-weight: 800; color: var(--brand); margin-bottom: 8px; }
+  p { font-size: 16px; line-height: 1.9; margin: 8px 0 22px; }
+  .dot { display: inline-block; width: 8px; height: 8px; margin: 0 3px; border-radius: 50%;
+         background: var(--brand); animation: b 1s infinite ease-in-out; }
+  .dot:nth-child(2) { animation-delay: .15s; } .dot:nth-child(3) { animation-delay: .3s; }
+  @keyframes b { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+  a.btn { display: block; background: #25d366; color: #fff; text-decoration: none; font-weight: 700;
+          font-size: 18px; padding: 15px 18px; border-radius: 14px; margin-top: 18px; }
+  .small { font-size: 13px; opacity: .7; margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="brand">پرده استور</div>
+  <p>در حال اتصال به مشاورت در واتساپ…<br>
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span></p>
+  <a class="btn" id="go" href="https://wa.me/989128751324">ورود به واتساپ</a>
+  <div class="small">اگه واتساپ خودش باز نشد، روی دکمه‌ی بالا بزن.</div>
+</div>
+<script>
+  // Consultants who share incoming customers. weight = share (1 = equal share).
+  var AGENTS = [
+    { name: "خانم رضایی", number: "989129682458", weight: 1 },
+    { name: "خانم ریاحی", number: "989128751327", weight: 1 }
+  ];
+  var KEY = "pardestore_wa_agent";
+
+  function pick() {
+    // Same customer (same phone) keeps the same consultant.
+    try {
+      var saved = localStorage.getItem(KEY);
+      for (var i = 0; i < AGENTS.length; i++) {
+        if (AGENTS[i].number === saved && AGENTS[i].weight > 0) return AGENTS[i];
+      }
+    } catch (e) {}
+    var total = 0;
+    for (var j = 0; j < AGENTS.length; j++) total += AGENTS[j].weight;
+    var r = Math.random() * total;
+    var chosen = AGENTS[AGENTS.length - 1];
+    for (var k = 0; k < AGENTS.length; k++) {
+      r -= AGENTS[k].weight;
+      if (r < 0) { chosen = AGENTS[k]; break; }
+    }
+    try { localStorage.setItem(KEY, chosen.number); } catch (e) {}
+    return chosen;
+  }
+
+  var text = "";
+  try { text = new URLSearchParams(location.search).get("text") || ""; } catch (e) {}
+  if (!text) text = "سلام از اینستاگرام اومدم";
+
+  var agent = pick();
+  var url = "https://wa.me/" + agent.number + "?text=" + encodeURIComponent(text);
+  document.getElementById("go").href = url;
+  setTimeout(function () { location.replace(url); }, 300);
+</script>
+</body>
+</html>
