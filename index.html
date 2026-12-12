@@ -5,31 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>پرده استور | اتصال به مشاور</title>
+<link rel="preload" as="image" href="yalda.jpg">
 <style>
-  :root { --brand: #c2185b; --bg: #fff7fa; --text: #2b1a22; }
+  :root { --navy: #14204a; --gold: #e2b65b; --text: #ffffff; }
   * { box-sizing: border-box; }
   body {
     margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-    background: var(--bg); color: var(--text);
-    font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif; text-align: center; padding: 24px;
+    background: var(--navy); color: var(--text);
+    font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif; text-align: center; padding: 20px;
   }
-  .card { max-width: 360px; width: 100%; }
-  .brand { font-size: 28px; font-weight: 800; color: var(--brand); margin-bottom: 8px; }
-  p { font-size: 16px; line-height: 1.9; margin: 8px 0 22px; }
-  .dot { display: inline-block; width: 8px; height: 8px; margin: 0 3px; border-radius: 50%;
-         background: var(--brand); animation: b 1s infinite ease-in-out; }
-  .dot:nth-child(2) { animation-delay: .15s; } .dot:nth-child(3) { animation-delay: .3s; }
-  @keyframes b { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+  .card { max-width: 420px; width: 100%; }
+  .banner { width: 100%; aspect-ratio: 1 / 1; border-radius: 18px; display: block;
+            box-shadow: 0 10px 30px rgba(0,0,0,.35); background: #1c2a5c; }
+  p { font-size: 16px; line-height: 1.9; margin: 18px 0 4px; }
+  .bar { height: 4px; background: rgba(255,255,255,.15); border-radius: 4px; overflow: hidden; margin: 10px 30px 0; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--gold); animation: fill 2.5s linear forwards; }
+  @keyframes fill { to { width: 100%; } }
   a.btn { display: block; background: #25d366; color: #fff; text-decoration: none; font-weight: 700;
           font-size: 18px; padding: 15px 18px; border-radius: 14px; margin-top: 18px; }
-  .small { font-size: 13px; opacity: .7; margin-top: 16px; }
+  .small { font-size: 13px; opacity: .7; margin-top: 12px; }
 </style>
 </head>
 <body>
 <div class="card">
-  <div class="brand">پرده استور</div>
-  <p>در حال اتصال به مشاورت در واتساپ…<br>
-    <span class="dot"></span><span class="dot"></span><span class="dot"></span></p>
+  <img class="banner" src="yalda.jpg" alt="یلدا، شب تولد ماست">
+  <p>داریم وصلت می‌کنیم به مشاورت توی واتساپ…</p>
+  <div class="bar"><i></i></div>
   <a class="btn" id="go" href="https://wa.me/989128751324">ورود به واتساپ</a>
   <div class="small">اگه واتساپ خودش باز نشد، روی دکمه‌ی بالا بزن.</div>
 </div>
@@ -40,6 +41,7 @@
     { name: "خانم ریاحی", number: "989128751327", weight: 1 }
   ];
   var KEY = "pardestore_wa_agent";
+  var WAIT_MS = 2500; // how long the banner is shown before WhatsApp opens
 
   function pick() {
     // Same customer (same phone) keeps the same consultant.
@@ -68,7 +70,7 @@
   var agent = pick();
   var url = "https://wa.me/" + agent.number + "?text=" + encodeURIComponent(text);
   document.getElementById("go").href = url;
-  setTimeout(function () { location.replace(url); }, 300);
+  setTimeout(function () { location.replace(url); }, WAIT_MS);
 </script>
 </body>
 </html>
