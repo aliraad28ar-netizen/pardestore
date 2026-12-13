@@ -90,14 +90,62 @@
     return chosen;
   }
 
-  var text = "";
-  try { text = new URLSearchParams(location.search).get("text") || ""; } catch (e) {}
+  // Every hand-off is logged to the Google Sheet through a Google Form.
+  var LOG_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdg90lV0ITnzPhAxcffff5_4YFfo8CGsTrRf7gQgzcwDWkpYQ/formResponse";
+  var F_IG = "entry.263607041", F_AGENT = "entry.633865219", F_SUMMARY = "entry.1942311954", F_CODE = "entry.1680237327";
+  var LAST_KEY = "pardestore_wa_last";
+  var SAME_VISIT_MS = 2 * 60 * 60 * 1000; // same link opened again within 2 hours = same visit
+
+  var params;
+  try { params = new URLSearchParams(location.search); } catch (e) { params = { get: function () { return null; } }; }
+  var text = params.get("text") || "";
   if (!text) text = "سلام از اینستاگرام اومدم";
+  var ig = (params.get("ig") || "").replace(/^@+/, "").replace(/[^A-Za-z0-9._]/g, "").slice(0, 30);
+  var preview = params.get("preview") === "1";
+
+  function newCode() {
+    var secs = Math.floor(Date.now() / 1000) - 1767225600; // seconds since 2026-01-01
+    var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    return secs.toString(36).toUpperCase().slice(-5) + chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+
+  function sendLog(agent, code) {
+    var body = new URLSearchParams();
+    body.append(F_IG, ig ? "@" + ig : "");
+    body.append(F_AGENT, agent.name);
+    body.append(F_SUMMARY, text);
+    body.append(F_CODE, code);
+    var sent = false;
+    try { if (navigator.sendBeacon) sent = navigator.sendBeacon(LOG_URL, body); } catch (e) {}
+    if (!sent) {
+      try { fetch(LOG_URL, { method: "POST", mode: "no-cors", keepalive: true, body: body }); } catch (e) {}
+    }
+  }
 
   var agent = pick();
-  var url = "https://wa.me/" + agent.number + "?text=" + encodeURIComponent(text);
+
+  // Reuse the code (and skip a second log) if the same customer opens the same link again soon.
+  var sig = ig + "|" + text, code = "", now = Date.now();
+  try {
+    var last = JSON.parse(localStorage.getItem(LAST_KEY) || "null");
+    if (last && last.sig === sig && now - last.t < SAME_VISIT_MS && last.code) code = last.code;
+  } catch (e) {}
+  if (!code) {
+    code = newCode();
+    if (!preview) {
+      sendLog(agent, code);
+      try { localStorage.setItem(LAST_KEY, JSON.stringify({ sig: sig, code: code, t: now })); } catch (e) {}
+    }
+  }
+
+  var waText = text + "\n\n" + (ig ? "آیدی اینستاگرام: @" + ig + "\n" : "") + "کد پیگیری: " + code;
+  var url = "https://wa.me/" + agent.number + "?text=" + encodeURIComponent(waText);
   document.getElementById("go").href = url;
-  setTimeout(function () { location.replace(url); }, WAIT_MS);
+  if (preview) {
+    document.querySelector(".small").textContent = "پیش‌نمایش: " + agent.name + " – کد " + code;
+  } else {
+    setTimeout(function () { location.replace(url); }, WAIT_MS);
+  }
 </script>
 </body>
 </html>
